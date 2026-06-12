@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeritasScan — Detector de Fake News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="logo-row">
+      <div class="logo-icon"></div>
+      <span class="logo-text">VeritasScan</span>
+    </div>
+    <p class="tagline">NLP · BETO · Clasificación Binaria</p>
+    <h1>Detector de <span>Fake News</span></h1>
+    <p class="subtitle">
+      Análisis semántico basado en el modelo BETO fine-tuneado para
+      distinguir noticias veraces de información falsa en español.
+    </p>
+  </header>
+
+  <!-- ── Panel principal ────────────────────────────────────── -->
+  <div class="card">
+
+    <label for="news-input">
+      <div class="field-label">
+        <span>Texto de la noticia</span>
+        <span id="char-count">0 caracteres</span>
+      </div>
+    </label>
+
+    <textarea
+      id="news-input"
+      placeholder="Pega aquí el texto completo de la noticia que quieres verificar…"
+      spellcheck="false"
+    ></textarea>
+
+    <div class="btn-row">
+      <button id="analyze-btn" onclick="analyze()" disabled>
+        Analizar noticia
+      </button>
+      <button id="clear-btn" onclick="clearAll()" title="Limpiar">✕</button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="error-box">
+      <span class="error-icon">⚠</span>
+      <span class="error-msg" id="error-msg"></span>
+    </div>
+
+    <!-- Resultado -->
+    <div id="result">
+      <div class="result-inner">
+        <div class="verdict-row">
+          <div class="verdict-dot"></div>
+          <div class="verdict-label" id="verdict-label">—</div>
+        </div>
+        <p class="verdict-sub" id="verdict-sub">Clasificación de la noticia</p>
+
+        <div class="confidence-wrap">
+          <div class="confidence-header">
+            <span>Confianza del modelo</span>
+            <span class="confidence-value" id="confidence-val">—</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="probs-grid">
+          <div class="prob-chip veraz-chip">
+            <span class="name">Veraz</span>
+            <span class="val" id="prob-veraz">—</span>
+          </div>
+          <div class="prob-chip falso-chip">
+            <span class="name">Falso</span>
+            <span class="val" id="prob-falso">—</span>
+          </div>
+        </div>
+
+        <details>
+          <summary>Texto procesado por el modelo</summary>
+          <div class="processed-text" id="processed-text"></div>
+        </details>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- ── Badges técnicos ────────────────────────────────────── -->
+  <div class="model-info">
+    <span class="badge">Modelo: <span>BETO</span></span>
+    <span class="badge">Arquitectura: <span>BertForSequenceClassification</span></span>
+    <span class="badge">Max tokens: <span>512</span></span>
+    <span class="badge">Clases: <span>Veraz · Falso</span></span>
+    <span class="badge">Dropout: <span>0.1</span></span>
+  </div>
+
+  <footer>
+    <p><strong>VeritasScan</strong> — Tesis de Ingeniería · Procesamiento de Lenguaje Natural</p>
+    <p>dccuchile/bert-base-spanish-wwm-cased · Hugging Face Transformers</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

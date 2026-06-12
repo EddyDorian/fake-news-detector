@@ -1,0 +1,26 @@
+# Entorno virtual UV
+.venv/
+.python-version
+
+# Modelo entrenado (pesa 420MB, no va en GitHub)
+model.pth
+
+# Datos originales (privados)
+data/*.xlsx
+
+# Archivos Python compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Variables de entorno
+.env
+EOF
