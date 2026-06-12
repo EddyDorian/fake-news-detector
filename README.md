@@ -164,3 +164,16 @@ curl -X POST http://localhost:8000/predict \
 | Weight Decay | 0.01 |
 | Optimizador | AdamW |
 | Loss Function | CrossEntropyLoss |
+
+---
+
+## Nota sobre el modelo entrenado
+
+El archivo `model.pth` no está incluido en este repositorio por su tamaño (420MB).
+Para obtenerlo:
+
+**Entrenar desde cero:**
+1. Coloca tus CSVs en `data/`
+2. Corre `uv run python prepare_data.py`
+3. Entrena en Google Colab con `colab_train.py`
+4. Copia `model.pth` a la raíz del proyecto
